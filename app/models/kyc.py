@@ -107,3 +107,12 @@ class KycReview(Base):
     note: Mapped[str | None] = mapped_column(Text)
     reviewer_user_id: Mapped[uuid.UUID | None] = mapped_column(UUIDType(), ForeignKey("users.id", ondelete="SET NULL"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+
+
+
+
+def is_valid_kyc_status(status: str) -> bool:
+    """Check whether a KYC status is supported."""
+    return status in KYC_STATUSES
