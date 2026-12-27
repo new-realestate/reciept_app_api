@@ -187,3 +187,16 @@ async def test_kyc_verification_does_not_change_account_or_tenancy_status(client
     assert (await client.post(f"/kyc/profiles/{profile['id']}/review", json={"decision": "approved"}, headers=owner)).json()["status"] == "verified"
     detail = (await client.get(f"/renters/{renter['id']}", headers=owner)).json()
     assert detail["tenancies"][0]["status"] == "draft"
+
+
+
+
+from app.models.kyc import is_valid_kyc_status
+assert is_valid_kyc_status("pending_review") is True
+assert is_valid_kyc_status("verified") is True
+assert is_valid_kyc_status("invalid_status") is False
+
+
+def is_valid_kyc_status(status: str) -> bool:
+    """Check whether a KYC status is supported."""
+    return status in KYC_STATUSES
